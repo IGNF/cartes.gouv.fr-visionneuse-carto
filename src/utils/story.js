@@ -58,7 +58,7 @@ const setTitle = (story, options) => {
 
   setField('title', options.title, (el, val) => {
     el.innerHTML = val ? val : '';
-    document.title = options.title + ' | cartes.gouv.fr';
+    document.title = options.title + ' | Voir une carte | cartes.gouv.fr';
   });
   setField('subTitle', options.subTitle, (el, val) => { el.innerText = val; });
   setField('title1', options.title1, (el, val) => { el.innerText = val; });
