@@ -1,6 +1,8 @@
 import config from 'mcutils/config/config.js'
 import StoryMap from 'mcutils/StoryMap.js'
 import { getUrlParameter } from 'mcutils/control/url.js'
+// Connecte aux services géoportail
+import Gp from "geoportal-access-lib/dist/GpServices-src.js"
 
 import GeoportalZoom from 'geopf-extensions-openlayers/src/packages/Controls/Zoom/GeoportalZoom.js';
 import layerSwitcher from './controls/layerSwitcher.js';
@@ -16,6 +18,25 @@ import GPFCarte from 'mcutils/cgouv/Carte.js'
 import { setLogo, setTitle } from './utils/story.js';
 import openTitle, { addCloseButtonTitle } from './utils/openTitle.js';
 import { getMapByViewId, getMapFileByViewId } from './api';
+
+const customConfigFile = "https://raw.githubusercontent.com/IGNF/geoportal-configuration/new-url/dist/fullConfig.json";
+
+// Connexion géoplateforme
+Gp.Services.getConfig({
+  customConfigFile: customConfigFile,
+  timeOut: 20000,
+  onSuccess: (e) => {
+    void loadMap(story, params).then(loaded => {
+    if (!loaded) {
+      alert('Impossible de charger la carte. Vérifiez son identifiant dans l\'URL (?map=ID).');
+    }
+});
+  },
+  onFailure: (e) => {
+    console.error(e);
+    alert('Impossible de charger la carte. Vérifiez son identifiant dans l\'URL (?map=ID).');
+  }
+});
 
 // Patch Carte with GPFCarte
 ['read'].forEach(k => {
@@ -75,12 +96,6 @@ async function loadMap(story, params) {
     return false;
   }
 }
-
-void loadMap(story, params).then(loaded => {
-  if (!loaded) {
-    alert('Impossible de charger la carte. Vérifiez son identifiant dans l\'URL (?map=ID).');
-  }
-});
 
 // Replace controls
 story.on('read', () => {
