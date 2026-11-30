@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig(({ command }) => ({
-  base: process.env.BASE_URL || "/voir-une-carte/",
+  base: process.env.BASE_URL || "/voir-une-carte",
     build: {
         emptyOutDir: true,
     },
