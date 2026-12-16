@@ -1,0 +1,18 @@
+@use "../mixins.scss" as mix;
+
+.ol-control.legendBt {
+  filter: drop-shadow(var(--raised-shadow));
+  background-color: var(--background-raised-grey);
+
+  > button {
+    outline: unset;
+    @include mix.button-state()
+  }
+}
+
+div:has(.ol-beta) .ol-control.legendBt {
+  bottom: 3.5rem;
+}
+.ol-viewport.ol-ready .ol-control.ol-legend {
+    padding-left: 3rem;
+}
